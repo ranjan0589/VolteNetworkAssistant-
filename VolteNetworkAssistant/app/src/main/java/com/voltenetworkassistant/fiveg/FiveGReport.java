@@ -89,21 +89,41 @@ public final class FiveGReport {
         }
     }
 
-    /** Step 3 (Network): green tick only when live connection shows 5G/NR (not plain LTE). */
+
+    /**
+     * Step 3 (Network):
+     * Green tick ONLY when live 5G NR is confirmed.
+     */
     public static Boolean stepOutcomeNetwork(FiveGDetectionResult result) {
-        if (result == null) {
+
+        if (result == null || result.status == null) {
             return null;
         }
+
         switch (result.status) {
+
             case CONFIRMED:
                 return true;
+
+            case SUPPORTED:
+            case POSSIBLE:
             case NOT_DETECTED:
-            case NOT_AVAILABLE:
+            case NO_SERVICE:
+            case AIRPLANE_MODE:
                 return false;
+
+            case UNKNOWN:
+            case NOT_AVAILABLE:
+            case PERMISSION_REQUIRED:
+            case UNSUPPORTED_API:
+            case SERVICE_UNAVAILABLE:
+            case ERROR:
+            case TIMEOUT:
             default:
                 return null;
         }
     }
+
 
     /** Step 1 (Device hardware): green tick only on confirmed/supported 5G NR hardware evidence. */
     public static Boolean stepOutcomeDeviceHardware(FiveGDetectionResult result) {
