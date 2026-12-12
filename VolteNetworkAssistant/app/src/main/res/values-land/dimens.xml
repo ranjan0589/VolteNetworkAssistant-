@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding_top">4dp</dimen>
+    <dimen name="screen_padding_bottom">16dp</dimen>
+    <dimen name="card_spacing">12dp</dimen>
+    <dimen name="setup_icon_circle">72dp</dimen>
+</resources>

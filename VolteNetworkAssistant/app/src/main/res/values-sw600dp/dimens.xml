@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="content_max_width">640dp</dimen>
+    <dimen name="screen_padding">32dp</dimen>
+    <dimen name="screen_padding_top">12dp</dimen>
+    <dimen name="screen_padding_bottom">32dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_spacing">20dp</dimen>
+    <dimen name="card_radius">24dp</dimen>
+    <dimen name="icon_circle">48dp</dimen>
+    <dimen name="setup_icon_circle">96dp</dimen>
+</resources>

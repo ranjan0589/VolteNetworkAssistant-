@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Phones: full width; tablets override content_max_width -->
+    <dimen name="content_max_width">10000dp</dimen>
+
+    <dimen name="screen_padding">20dp</dimen>
+    <dimen name="screen_padding_top">8dp</dimen>
+    <dimen name="screen_padding_bottom">24dp</dimen>
+    <dimen name="card_padding">12dp</dimen>
+    <!-- Section titles (e.g. What we check) — extra inset when header icon is gone -->
+    <dimen name="card_radius">20dp</dimen>
+    <dimen name="card_spacing">16dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
+    <dimen name="button_radius">18dp</dimen>
+    <dimen name="icon_circle">44dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="setup_icon_circle">88dp</dimen>
+    <dimen name="setup_icon_glyph">48dp</dimen>
+    <dimen name="home_header_icon_well">56dp</dimen>
+    <dimen name="home_header_icon_glyph">28dp</dimen>
+    <dimen name="touch_target">48dp</dimen>
+    <dimen name="toolbar_inset_end">56dp</dimen>
+    <dimen name="toolbar_padding_start">10dp</dimen>
+    <dimen name="toolbar_refresh_margin_end">10dp</dimen>
+    <dimen name="feature_row_min_height">88dp</dimen>
+    <dimen name="partner_logo_height">34dp</dimen>
+    <dimen name="splash_logo_width">220dp</dimen>
+    <dimen name="info_card_padding">20dp</dimen>
+    <dimen name="info_card_padding_bottom">8dp</dimen>
+    <dimen name="info_row_min_height">48dp</dimen>
+    <dimen name="check_step_tile">44dp</dimen>
+    <dimen name="check_step_divider_inset">74dp</dimen>
+    <dimen name="check_step_status">28dp</dimen>
+    <dimen name="check_step_min_height">68dp</dimen>
+    <dimen name="hero_ring">96dp</dimen>
+    <dimen name="hero_circle">64dp</dimen>
+    <dimen name="hero_glyph">30dp</dimen>
+    <dimen name="hero_radius">20dp</dimen>
+    <dimen name="hero_elevation">2dp</dimen>
+    <!-- Text sizes: the three text types -->
+    <dimen name="text_large">@dimen/_14sdp</dimen>
+    <dimen name="text_medium">@dimen/_12sdp</dimen>
+
+
+    <dimen name="text_medium_bold">@dimen/_15sdp</dimen>
+    <dimen name="text_small">@dimen/_11sdp</dimen>
+    <dimen name="text_small_bold">@dimen/_12sdp</dimen>
+    <dimen name="drawer_width">280dp</dimen>
+</resources>

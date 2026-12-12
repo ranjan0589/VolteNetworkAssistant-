@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.VolteNetworkAssistant" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:fontFamily">@font/app_font</item>
+        <item name="fontFamily">@font/app_font</item>
+
+        <item name="textAppearanceHeadlineSmall">@style/Text.Large</item>
+        <item name="textAppearanceHeadlineMedium">@style/Text.Large</item>
+        <item name="textAppearanceTitleMedium">@style/Text.Medium</item>
+        <item name="textAppearanceTitleLarge">@style/Text.Large</item>
+        <item name="textAppearanceBodyLarge">@style/Text.Small</item>
+        <item name="textAppearanceBodyMedium">@style/Text.Small</item>
+        <item name="textAppearanceBodySmall">@style/Text.Small</item>
+        <item name="textAppearanceLabelMedium">@style/Text.Small</item>
+        <item name="textAppearanceLabelLarge">@style/Text.Medium</item>
+
+        <item name="android:listDivider">@drawable/divider_line</item>
+        <item name="toolbarStyle">@style/Widget.App.Toolbar</item>
+        <item name="materialButtonStyle">@style/Widget.App.Button</item>
+        <item name="android:buttonStyle">@style/Widget.App.Button</item>
+
+        <item name="colorPrimary">@color/volte_m3_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/light_blue</item>
+        <item name="colorSecondary">@color/volte_m3_accent</item>
+        <item name="colorSurface">@color/volte_m3_card</item>
+        <item name="colorOnSurface">@color/volte_m3_primary</item>
+        <item name="android:colorBackground">@color/volte_m3_background</item>
+        <item name="android:statusBarColor">@color/volte_m3_background</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/volte_m3_background</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="colorControlActivated">@color/volte_m3_accent</item>
+    </style>
+
+    <!-- Splash: plain white window; the logo animation lives in SplashActivity -->
+    <style name="Theme.App.Splash" parent="Theme.VolteNetworkAssistant">
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:statusBarColor">@color/white</item>
+        <item name="android:navigationBarColor">@color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.App.Toolbar" parent="ThemeOverlay.Material3.Dark">
+        <item name="colorControlNormal">@color/white</item>
+    </style>
+
+    <style name="ThemeOverlay.App.Toolbar.Light" parent="ThemeOverlay.Material3.Light">
+        <item name="colorControlNormal">@color/volte_m3_primary</item>
+    </style>
+</resources>

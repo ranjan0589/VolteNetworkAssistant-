@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VoLTE Dashboard design system -->
+    <color name="volte_m3_background">#F1F5F8</color>
+    <color name="volte_m3_card">#FFFFFF</color>
+    <color name="volte_m3_primary">#172B4D</color>
+    <color name="volte_m3_text_secondary">#64748B</color>
+    <color name="volte_card_subtitle">#687B95</color>
+    <color name="volte_small_description">#718096</color>
+    <color name="volte_m3_divider">#E5EAF1</color>
+    <color name="volte_m3_accent">#2563EB</color>
+    <color name="volte_m3_accent_color">#ADADAD</color>
+    <color name="volte_m3_success">#16A34A</color>
+    <color name="volte_m3_icon_well">#F1F5F9</color>
+    <color name="volte_m3_success_surface">#DCFCE7</color>
+    <color name="volte_hero_icon_bg">#DBEAFE</color>
+    <color name="volte_step_blue_bg">#EFF6FF</color>
+    <color name="volte_step_purple_bg">#F5F3FF</color>
+    <color name="volte_step_green_bg">#ECFDF5</color>
+    <color name="volte_enabled_pill_bg">#DBEAFE</color>
+    <color name="volte_step_purple_icon">#7C3AED</color>
+
+    <color name="navy_blue">#172B4D</color>
+    <color name="navy_blue_dark">#0F2137</color>
+    <color name="light_blue">#DBEAFE</color>
+    <color name="light_blue_accent">#2563EB</color>
+    <color name="brand_red">#ED1C3C</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_soft">#D6E4F2</color>
+    <color name="surface">#F7F8FC</color>
+    <color name="text_primary">#172B4D</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="outline">#E5EAF1</color>
+    <color name="ripple">#1A172B4D</color>
+    <color name="button_disabled">#E5EAF1</color>
+    <color name="badge_green">#16A34A</color>
+    <color name="badge_green_bg">#DCFCE7</color>
+    <color name="badge_red">#B42318</color>
+    <color name="badge_red_bg">#FDECEA</color>
+    <color name="badge_grey">#64748B</color>
+    <color name="badge_grey_bg">#E5EAF1</color>
+    <color name="badge_amber">#B45309</color>
+    <color name="badge_amber_bg">#FEF3C7</color>
+    <color name="volte_status_card_bg">#FFFFFF</color>
+    <color name="volte_working_green">#16A34A</color>
+
+    <color name="text_color_black">#000000</color>
+</resources>

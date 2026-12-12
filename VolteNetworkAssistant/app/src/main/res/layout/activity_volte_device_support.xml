@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/volte_m3_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    tools:context=".VolteDeviceSupportActivity">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:elevation="0dp">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/transparent"
+            android:elevation="0dp"
+            android:theme="@style/ThemeOverlay.App.Toolbar.Light"
+            app:navigationContentDescription="@string/back"
+            app:navigationIcon="@drawable/ic_back"
+            app:navigationIconTint="@color/volte_m3_primary"
+            app:title="@string/title_volte_device_support"
+            app:titleMarginEnd="@dimen/toolbar_inset_end"
+            app:titleTextAppearance="@style/Text.Large"
+            app:titleTextColor="@color/volte_m3_primary" />
+
+        <ImageButton
+            android:id="@+id/refreshButton"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="@dimen/toolbar_refresh_margin_end"
+            android:background="?attr/actionBarItemBackground"
+            android:contentDescription="@string/refresh"
+            android:padding="12dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_refresh"
+            app:tint="@color/volte_m3_primary" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/screenBody"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ScrollView
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:fillViewport="true">
+
+            <LinearLayout
+                style="@style/AppPageColumn"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/screen_padding"
+                android:paddingTop="16dp"
+                android:paddingEnd="@dimen/screen_padding"
+                android:paddingBottom="@dimen/screen_padding_bottom">
+
+                <TextView
+                    style="@style/Text.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/volte_support_screen_subtitle" />
+
+                <FrameLayout
+                    android:id="@+id/resultHero"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_hero_unknown"
+                    android:clipToPadding="false"
+                    android:elevation="@dimen/hero_elevation"
+                    android:padding="20dp">
+
+                    <View
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_gravity="end|top"
+                        android:layout_marginTop="-16dp"
+                        android:layout_marginEnd="-12dp"
+                        android:background="@drawable/bg_hero_glow"
+                        android:importantForAccessibility="no"
+                        android:alpha="0.7" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/resultEyebrow"
+                            style="@style/Text.Small"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_chip_soft"
+                            android:paddingStart="10dp"
+                            android:paddingTop="5dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="5dp"
+                            android:text="@string/result_eyebrow"
+                            android:textColor="@color/white" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="18dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/resultIcon"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:contentDescription="@null"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_help_circle" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="14dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/resultQuestion"
+                                    style="@style/Text.Small"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/white_soft" />
+
+                                <TextView
+                                    android:id="@+id/resultAnswer"
+                                    style="@style/Text.Large"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:textColor="@color/white"
+                                    tools:text="Yes" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/resultMessage"
+                            style="@style/Text.Small"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:textColor="@color/white_soft" />
+
+                        <TextView
+                            android:id="@+id/deviceChip"
+                            style="@style/Text.Medium"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/bg_chip_soft"
+                            android:paddingStart="12dp"
+                            android:paddingTop="6dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="6dp"
+                            android:textColor="@color/white"
+                            tools:text="Google / Pixel 8" />
+                    </LinearLayout>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/storyCardsHeading"
+                    style="@style/Text.Large"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/story_cards_heading" />
+
+                <include
+                    android:id="@+id/cardOne"
+                    layout="@layout/view_info_story_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <Space
+                    android:id="@+id/spaceOne"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp" />
+
+                <include
+                    android:id="@+id/cardTwo"
+                    layout="@layout/view_info_story_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <Space
+                    android:id="@+id/spaceTwo"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp" />
+
+                <include
+                    android:id="@+id/cardThree"
+                    layout="@layout/view_info_story_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <Space
+                    android:id="@+id/spaceThree"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp" />
+
+                <include
+                    android:id="@+id/cardFour"
+                    layout="@layout/view_info_story_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <!-- Kept for InformationActivity empty-state checks; never shown as a list. -->
+                <LinearLayout
+                    android:id="@+id/cardContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
+
+                <include
+                    layout="@layout/view_sample_banner"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleLarge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/volte_m3_accent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/emptyState"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/screen_padding"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_info"
+                app:tint="@color/light_blue_accent" />
+
+            <TextView
+                style="@style/Text.Large"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="@string/empty_title" />
+
+            <TextView
+                style="@style/Text.Small"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center"
+                android:text="@string/empty_body" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

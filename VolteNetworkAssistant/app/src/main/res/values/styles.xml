@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Typography: only three text types (font files in res/font/app_font.xml, sizes in dimens.xml).
+        Large  : DM Sans Bold 700      @dimen/text_large   (titles, headings, toolbar title)
+        Medium : DM Sans SemiBold 600  @dimen/text_medium  (values, buttons, links, counts)
+        Small  : DM Sans Regular 400   @dimen/text_small   (labels, body, captions, pills)
+    -->
+
+    <style name="Text.Large" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/dm_sans_w700</item>
+        <item name="fontFamily">@font/dm_sans_w700</item>
+        <item name="android:textSize">@dimen/text_large</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Text.Medium" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/dm_sans_w600</item>
+        <item name="fontFamily">@font/dm_sans_w600</item>
+        <item name="android:textSize">@dimen/text_medium</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Roboto Medium (sans-serif-medium) — home / list titles at custom sdp sizes -->
+    <style name="Text.MediumLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/roboto_w500</item>
+        <item name="fontFamily">@font/roboto_w500</item>
+        <item name="android:textSize">@dimen/text_medium_bold</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Text.Small" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/dm_sans_w400</item>
+        <item name="fontFamily">@font/dm_sans_w400</item>
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:textColor">@color/volte_m3_text_secondary</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+
+    <!-- Roboto Regular (sans-serif) — home / list subtitles at custom sdp sizes -->
+    <style name="Text.SmallMedium" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/roboto_w400</item>
+        <item name="fontFamily">@font/roboto_w400</item>
+        <item name="android:textSize">@dimen/text_small_bold</item>
+        <item name="android:textColor">@color/volte_card_subtitle</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- Custom toolbar (ui/AppToolbar). Title uses Large. -->
+    <style name="Widget.App.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/Text.ToolbarTitle</item>
+        <item name="subtitleTextAppearance">@style/Text.SmallDescription</item>
+    </style>
+
+    <style name="Widget.App.Button" parent="Widget.AppCompat.Button">
+        <item name="android:fontFamily">@font/dm_sans_w600</item>
+        <item name="fontFamily">@font/dm_sans_w600</item>
+        <item name="android:textSize">@dimen/text_medium</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Widget.App.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:fontFamily">@font/dm_sans_w600</item>
+        <item name="fontFamily">@font/dm_sans_w600</item>
+        <item name="android:textSize">@dimen/text_medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="backgroundTint">@color/volte_m3_primary</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.App.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:fontFamily">@font/dm_sans_w600</item>
+        <item name="fontFamily">@font/dm_sans_w600</item>
+        <item name="android:textSize">@dimen/text_medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="backgroundTint">@color/white</item>
+        <item name="strokeColor">@color/volte_m3_divider</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.App.DashboardCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+
+    <!-- Identity-style info card (title + label / value rows) -->
+    <style name="Widget.App.InfoCard" parent="Widget.App.DashboardCard">
+        <item name="strokeWidth">0dp</item>
+        <item name="strokeColor">@color/volte_m3_divider</item>
+    </style>
+
+    <!-- Base list row card (home RecyclerView; prefer Widget.App.InfoCard) -->
+    <style name="Widget.App.List" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <!-- Identity Info Card -->
+    <style name="Widget.App.InfoCardList" parent="Widget.App.List">
+        <item name="strokeWidth">0dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+
+    <!-- Centered scroll column: full width on phones, capped on tablets -->
+    <style name="AppPageColumn">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_horizontal</item>
+        <item name="android:maxWidth">@dimen/content_max_width</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+
+
+
+    <!-- Roboto bundle: res/font/roboto_w400 (Regular), w500 (Medium), w700 (Bold) -->
+    <!-- 1. Toolbar title — Bold 20sp (was sans-serif + bold) -->
+    <style name="Text.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/roboto_w700</item>
+        <item name="fontFamily">@font/roboto_w700</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 2. Card title — Medium 20sp (sans-serif-medium) -->
+    <style name="Text.CardTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/roboto_w500</item>
+        <item name="fontFamily">@font/roboto_w500</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/volte_m3_primary</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 3. Card subtitle — Regular 16sp (sans-serif) -->
+    <style name="Text.CardSubtitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/roboto_w400</item>
+        <item name="fontFamily">@font/roboto_w400</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/volte_card_subtitle</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:lineSpacingExtra">0dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- 4. Small description — Regular 14sp (sans-serif) -->
+    <style name="Text.SmallDescription" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/roboto_w400</item>
+        <item name="fontFamily">@font/roboto_w400</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/volte_small_description</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+</resources>

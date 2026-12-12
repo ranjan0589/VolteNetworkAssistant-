@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    android:background="@android:color/transparent">
+
+    <ImageButton
+        android:id="@+id/appToolbarBack"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/toolbar_padding_start"
+        android:background="?attr/actionBarItemBackground"
+        android:contentDescription="@string/back"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_back"
+        app:tint="@color/volte_m3_primary" />
+
+    <TextView
+        android:id="@+id/appToolbarTitle"
+        style="@style/Text.ToolbarTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="@dimen/toolbar_inset_end"
+        android:paddingEnd="@dimen/toolbar_inset_end" />
+
+    <ImageButton
+        android:id="@+id/appToolbarMenu"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="@dimen/toolbar_padding_start"
+        android:background="?attr/actionBarItemBackground"
+        android:contentDescription="@string/menu"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_menu"
+        android:visibility="gone"
+        app:tint="@color/volte_m3_primary" />
+
+    <ImageButton
+        android:id="@+id/appToolbarAction"
+        android:layout_width="@dimen/touch_target"
+        android:layout_height="@dimen/touch_target"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="@dimen/toolbar_refresh_margin_end"
+        android:background="?attr/actionBarItemBackground"
+        android:padding="12dp"
+        android:scaleType="centerInside"
+        android:visibility="gone"
+        app:tint="@color/volte_m3_primary" />
+
+</FrameLayout>

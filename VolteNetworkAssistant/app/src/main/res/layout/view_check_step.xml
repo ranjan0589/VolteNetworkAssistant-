@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/check_step_min_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/card_padding"
+    android:paddingTop="12dp"
+    android:paddingEnd="@dimen/card_padding"
+    android:paddingBottom="12dp">
+
+    <FrameLayout
+        android:layout_width="@dimen/check_step_tile"
+        android:layout_height="@dimen/check_step_tile"
+        android:background="@drawable/bg_icon_tile">
+
+        <ImageView
+            android:id="@+id/stepIcon"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            app:tint="@color/volte_m3_primary"
+            tools:src="@drawable/ic_smartphone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/stepTitle"
+            style="@style/Text.Medium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Device hardware" />
+
+        <TextView
+            android:id="@+id/stepSubtitle"
+            style="@style/Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            tools:text="Your phone supports VoLTE" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="@dimen/check_step_status"
+        android:layout_height="@dimen/check_step_status">
+
+        <ProgressBar
+            android:id="@+id/stepSpinner"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/volte_m3_success"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/stepDoneIcon"
+            android:layout_width="@dimen/check_step_status"
+            android:layout_height="@dimen/check_step_status"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_status_pass"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+    </FrameLayout>
+</LinearLayout>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.App.InfoCard"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/card_spacing"
+    android:clickable="true"
+    android:focusable="true"
+    android:minHeight="@dimen/feature_row_min_height"
+    app:cardBackgroundColor="@color/white"
+    app:rippleColor="@color/ripple">
+
+    <LinearLayout
+        android:id="@+id/featureBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/feature_row_min_height"
+        android:orientation="horizontal"
+        android:padding="@dimen/card_padding">
+
+        <FrameLayout
+            android:id="@+id/featureIconWell"
+            android:layout_width="@dimen/check_step_tile"
+            android:layout_height="@dimen/check_step_tile"
+            android:background="@drawable/bg_icon_tile">
+
+            <ImageView
+                android:id="@+id/featureIcon"
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                app:tint="@color/volte_m3_primary"
+                tools:src="@drawable/ic_volte" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/featureTitle"
+                style="@style/Text.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:maxLines="2"
+                tools:text="Start VoLTE check" />
+
+            <TextView
+                android:id="@+id/featureSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/roboto_w400"
+                android:textSize="16sp"
+                android:textColor="@color/volte_card_subtitle"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="0dp"
+                android:lineSpacingMultiplier="0.85"
+                android:maxLines="2"
+                android:ellipsize="end"
+                tools:text="Check device and network compatibility" />
+        </LinearLayout>
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="8dp"
+            android:layout_gravity="center_vertical"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            android:scaleType="fitCenter"
+            app:tint="@color/volte_m3_accent_color" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
