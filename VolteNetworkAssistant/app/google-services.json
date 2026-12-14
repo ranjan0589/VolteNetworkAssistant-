@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1096903198131",
+    "project_id": "voltenetworkassistant",
+    "storage_bucket": "voltenetworkassistant.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096903198131:android:dd6785222cbbbfacdf37c6",
+        "android_client_info": {
+          "package_name": "com.voltenetworkassistant"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAM4qn8e5EYaN0F7uH9j46Y_bta4HqPGyQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

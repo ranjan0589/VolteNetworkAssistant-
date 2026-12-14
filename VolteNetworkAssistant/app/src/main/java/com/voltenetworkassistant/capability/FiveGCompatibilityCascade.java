@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.voltenetworkassistant.firebase.FirebaseTest;
 import com.voltenetworkassistant.fiveg.FiveGDetectionResult;
 import com.voltenetworkassistant.fiveg.FiveGDetectionStatus;
 import com.voltenetworkassistant.fiveg.FiveGDetector;
@@ -109,6 +110,20 @@ public final class FiveGCompatibilityCascade {
 
         Boolean devicePass = FiveGReport.stepOutcomeDeviceHardware(report.deviceHardware);
         Boolean simFinal = FiveGReport.stepOutcomeSim(simMeasured);
+        if (Boolean.TRUE.equals(devicePass)) {
+            return new EffectiveSteps(
+                    Mode.FULL_HARDWARE_JSON,
+                    report,
+                    devicePass,
+                    simFinal,
+                    networkPass,
+                    report.deviceHardware != null
+                            ? report.deviceHardware
+                            : impliedHardwarePass("No hardware result"),
+                    simMeasured,
+                    network);
+        }
+        FirebaseTest.testConnection();
         return new EffectiveSteps(
                 Mode.FULL_HARDWARE_JSON,
                 report,
@@ -120,6 +135,8 @@ public final class FiveGCompatibilityCascade {
                         : impliedHardwarePass("No hardware result"),
                 simMeasured,
                 network);
+
+
     }
 
     /**

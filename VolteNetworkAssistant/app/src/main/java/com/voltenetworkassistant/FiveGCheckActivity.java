@@ -32,6 +32,7 @@ import com.voltenetworkassistant.capability.FiveGCompatibilityCascade;
 import com.voltenetworkassistant.capability.TelephonyTestEnvironment;
 import com.voltenetworkassistant.data.DetailSection;
 import com.voltenetworkassistant.data.LiveReadings;
+import com.voltenetworkassistant.firebase.FirebaseTest;
 import com.voltenetworkassistant.fiveg.FiveGDetectionResult;
 import com.voltenetworkassistant.fiveg.FiveGDetector;
 import com.voltenetworkassistant.fiveg.FiveGNetworkMonitor;
@@ -115,7 +116,6 @@ public class FiveGCheckActivity extends AppCompatActivity {
         setupStep(stepDevice, R.string.five_g_step_hardware, R.drawable.ic_smartphone);
         setupStep(stepSim, R.string.five_g_step_sim, R.drawable.ic_sim);
         setupStep(stepNetwork, R.string.five_g_step_network, R.drawable.ic_signal);
-
         startFreshCheck();
     }
 
@@ -433,6 +433,7 @@ public class FiveGCheckActivity extends AppCompatActivity {
             done.setImageResource(R.drawable.ic_status_pass);
         } else if (failed) {
             done.setImageResource(R.drawable.ic_status_fail);
+
         } else {
             done.setImageResource(R.drawable.ic_status_inconclusive);
         }
