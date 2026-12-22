@@ -1,5 +1,8 @@
 package com.voltenetworkassistant.fiveg;
 
+
+
+import android.Manifest;
 import android.content.Context;
 import android.os.Build;
 import android.telephony.ServiceState;
@@ -10,6 +13,7 @@ import android.telephony.TelephonyManager;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.annotation.RequiresPermission;
 
 /**
  * Reads current RAT / display override and can listen for {@link TelephonyDisplayInfo} updates (API 31+).
@@ -24,6 +28,8 @@ public final class FiveGNetworkMonitor {
         @Nullable public final String dataNetworkLabel;
         @Nullable public final String voiceNetworkLabel;
         @Nullable public final String displayOverrideLabel;
+        /** Raw {@link TelephonyDisplayInfo#getOverrideNetworkType()} when readable (API 30+). */
+        @Nullable public final Integer displayOverrideCode;
         @Nullable public final String nrStateLabel;
         @Nullable public final String registrationLabel;
         @Nullable public final Boolean roaming;
@@ -32,12 +38,14 @@ public final class FiveGNetworkMonitor {
                 @Nullable String dataNetworkLabel,
                 @Nullable String voiceNetworkLabel,
                 @Nullable String displayOverrideLabel,
+                @Nullable Integer displayOverrideCode,
                 @Nullable String nrStateLabel,
                 @Nullable String registrationLabel,
                 @Nullable Boolean roaming) {
             this.dataNetworkLabel = dataNetworkLabel;
             this.voiceNetworkLabel = voiceNetworkLabel;
             this.displayOverrideLabel = displayOverrideLabel;
+            this.displayOverrideCode = displayOverrideCode;
             this.nrStateLabel = nrStateLabel;
             this.registrationLabel = registrationLabel;
             this.roaming = roaming;
@@ -47,7 +55,7 @@ public final class FiveGNetworkMonitor {
     /** Empty snapshot when telephony is unavailable (permission, airplane mode, or no service). */
     @NonNull
     public static Snapshot emptySnapshot() {
-        return new Snapshot(null, null, null, null, null, null);
+        return new Snapshot(null, null, null, null, null, null, null);
     }
 
     @Nullable
@@ -59,14 +67,16 @@ public final class FiveGNetworkMonitor {
         Context app = context.getApplicationContext();
         TelephonyManager tm = forSub != null ? forSub : telephony(app);
         if (tm == null) {
-            return new Snapshot(null, null, null, null, null, null);
+            return new Snapshot(null, null, null, null, null, null, null);
         }
         String data = networkTypeLabel(safeDataNetworkType(tm));
         String voice = networkTypeLabel(safeVoiceNetworkType(tm));
+        Integer displayOverrideCode = null;
         String displayOverride = null;
         String nrState = null;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            displayOverride = overrideLabel(FiveGTelephonyCompat.readTelephonyDisplayOverride(tm));
+            displayOverrideCode = FiveGTelephonyCompat.readTelephonyDisplayOverride(tm);
+            displayOverride = overrideLabel(displayOverrideCode);
             nrState = nrStateLabel(FiveGTelephonyCompat.readServiceNrState(readServiceState(tm)));
         }
         ServiceState state = readServiceState(tm);
@@ -74,6 +84,7 @@ public final class FiveGNetworkMonitor {
                 data,
                 voice,
                 displayOverride,
+                displayOverrideCode,
                 nrState,
                 registrationLabel(state),
                 readRoaming(state, tm));
@@ -133,6 +144,7 @@ public final class FiveGNetworkMonitor {
         }
     }
 
+    @RequiresPermission(Manifest.permission.READ_PHONE_STATE)
     private static int safeDataNetworkType(TelephonyManager tm) {
         try {
             return tm.getDataNetworkType();
@@ -210,20 +222,7 @@ public final class FiveGNetworkMonitor {
         if (override == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return null;
         }
-        if (override == FiveGTelephonyCompat.OVERRIDE_NETWORK_TYPE_NONE) {
-            return "None (raw RAT shown)";
-        }
-        if (override == FiveGTelephonyCompat.OVERRIDE_NETWORK_TYPE_NR_NSA) {
-            return "LTE display with 5G NSA";
-        }
-        if (override == FiveGTelephonyCompat.OVERRIDE_NETWORK_TYPE_NR_NSA_MMWAVE) {
-            return "LTE display with 5G NSA (mmWave)";
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                && override == FiveGTelephonyCompat.OVERRIDE_NETWORK_TYPE_NR_ADVANCED) {
-            return "5G Advanced indication";
-        }
-        return "Display override (" + override + ")";
+        return FiveGTelephonyCompat.overrideNetworkTypeLabel(override);
     }
 
     @Nullable

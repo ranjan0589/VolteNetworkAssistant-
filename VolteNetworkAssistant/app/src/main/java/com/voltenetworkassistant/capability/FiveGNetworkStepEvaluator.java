@@ -5,6 +5,7 @@ import android.util.Log;
 
 import com.voltenetworkassistant.fiveg.FiveGDetectionResult;
 import com.voltenetworkassistant.fiveg.FiveGDetectionStatus;
+import com.voltenetworkassistant.fiveg.FiveGTelephonyCompat;
 import com.voltenetworkassistant.fiveg.FiveGNetworkMonitor;
 
 import androidx.annotation.Nullable;
@@ -71,8 +72,12 @@ public final class FiveGNetworkStepEvaluator {
         boolean nrVoiceRat = voiceType == TelephonyConstants.NETWORK_TYPE_NR;
         boolean lteRat = dataType == TelephonyManager.NETWORK_TYPE_LTE
                 || (dataType == TelephonyManager.NETWORK_TYPE_UNKNOWN
-                        && voiceType == TelephonyManager.NETWORK_TYPE_LTE);
-        boolean display5g = FiveGSignalHeuristics.displayIndicates5g(override);
+                && voiceType == TelephonyManager.NETWORK_TYPE_LTE);
+        boolean display5g =
+                FiveGSignalHeuristics.displayIndicates5g(override)
+                        || (network.displayOverrideCode != null
+                        && FiveGTelephonyCompat.overrideCodeIndicates5g(
+                        network.displayOverrideCode));
         boolean nrActive = FiveGSignalHeuristics.nrStateIndicatesNr(nrState);
 
         if (nrDataRat) {

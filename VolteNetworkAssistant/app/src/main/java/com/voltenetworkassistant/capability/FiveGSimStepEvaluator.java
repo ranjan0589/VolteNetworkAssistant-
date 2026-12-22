@@ -154,8 +154,15 @@ public final class FiveGSimStepEvaluator {
         if (snapshot == null) {
             return false;
         }
-        return FiveGSignalHeuristics.displayIndicates5g(snapshot.displayOverrideLabel)
-                || FiveGSignalHeuristics.nrStateIndicatesNr(snapshot.nrStateLabel);
+        if (FiveGSignalHeuristics.displayIndicates5g(snapshot.displayOverrideLabel)) {
+            return true;
+        }
+        if (snapshot.displayOverrideCode != null
+                && com.voltenetworkassistant.fiveg.FiveGTelephonyCompat.overrideCodeIndicates5g(
+                snapshot.displayOverrideCode)) {
+            return true;
+        }
+        return FiveGSignalHeuristics.nrStateIndicatesNr(snapshot.nrStateLabel);
     }
 
     private static FiveGDetectionResult finish(
