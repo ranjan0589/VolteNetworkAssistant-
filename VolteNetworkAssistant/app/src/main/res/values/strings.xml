@@ -60,17 +60,17 @@
     <string name="check_device_title">Device hardware</string>
     <string name="check_sim_network_title">SIM &amp; network</string>
     <string name="check_settings_title">Phone settings</string>
-    <string name="check_device_ok">Your phone supports VoLTE</string>
-    <string name="check_device_no">Your phone doesn\'t support VoLTE</string>
-    <string name="check_device_unknown">Couldn\'t confirm VoLTE support</string>
+    <string name="check_device_ok">Cellular hardware is present</string>
+    <string name="check_device_no">No cellular hardware declared</string>
+    <string name="check_device_unknown">Couldn\'t confirm cellular hardware</string>
     <string name="check_sim_ok_named">%1$s supports VoLTE on this SIM</string>
     <string name="check_sim_ok">Your SIM and network support VoLTE</string>
     <string name="check_sim_no_named">%1$s isn\'t ready for VoLTE on this SIM</string>
     <string name="check_sim_no">Your SIM or network isn\'t ready for VoLTE</string>
     <string name="check_sim_unknown">Couldn\'t confirm SIM and network support</string>
-    <string name="check_settings_ok">VoLTE is turned on</string>
-    <string name="check_settings_no">VoLTE is turned off</string>
-    <string name="check_settings_unknown">Couldn\'t read the VoLTE setting</string>
+    <string name="check_settings_ok">VoLTE support indicated</string>
+    <string name="check_settings_no">VoLTE support unavailable</string>
+    <string name="check_settings_unknown">VoLTE support could not be confirmed</string>
 
     <string name="identity_title">Identity</string>
     <string name="identity_label_device_name">Device name</string>
@@ -90,10 +90,10 @@
     <string name="check_done_unknown">Unknown</string>
     <string name="check_done_partial">Checked</string>
     <string name="final_check_done">Final check complete</string>
-    <string name="volte_status_working">VoLTE is working</string>
-    <string name="volte_status_working_body">Your phone is ready for HD voice calls over 4G.</string>
-    <string name="volte_status_failed">VoLTE isn\'t working</string>
-    <string name="volte_status_failed_body">One or more checks did not pass on this phone.</string>
+    <string name="volte_status_working">VoLTE readiness checks passed</string>
+    <string name="volte_status_working_body">All three checks passed on this phone.</string>
+    <string name="volte_status_failed">VoLTE readiness unconfirmed</string>
+    <string name="volte_status_failed_body">One or more checks failed or could not be confirmed.</string>
     <string name="result_check_complete">VoLTE check complete</string>
     <string name="result_check_message">Live readings from this phone are below. Slot, operator and network details are shown when Android allows them.</string>
     <string name="section_phone_settings">Phone Setting Support</string>
@@ -363,4 +363,12 @@
     <string name="sample_not_roaming">Not roaming (sample)</string>
     <string name="sample_in_service">In service (sample)</string>
     <string name="sample_volte_supported">Supported (sample)</string>
+    <string name="volte_settings_details">Phone setting details</string>
+    <string name="volte_setting_on">On</string>
+    <string name="volte_setting_off">Off</string>
+    <string name="confirm_volte_title">Confirm VoLTE setting</string>
+    <string name="confirm_volte_message">For the SIM you checked, is VoLTE or Enhanced 4G Calling enabled? Select what you saw in Settings.</string>
+    <string name="confirm_volte_on">VoLTE is on</string>
+    <string name="confirm_volte_off">VoLTE is off</string>
+    <string name="confirm_volte_unknown">I couldn\'t find the setting</string>
 </resources>

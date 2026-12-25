@@ -120,111 +120,7 @@ public final class LiveReadings {
         }
     }
 
-    /**
-     * Full animated-check report: device support, phone settings, and per-SIM slot info.
-     */
-    public static List<DetailSection> fullVolteReport(Context context) {
-        try {
-            return buildFullVolteReport(context.getApplicationContext());
-        } catch (Exception exception) {
-            return networkFallback(context);
-        }
-    }
-
-    /**
-     * Single entry for the VoLTE Check screen: three booleans for UI steps + extra hardware/software flags.
-     * Values are live from telephony; {@code null} means Unknown. Documented in {@code docs/VOLTE_LIVE_CHECK.md}.
-     */
-    public static CheckOutcomes checkOutcomes(Context context) {
-        try {
-            Context app = context.getApplicationContext();
-            boolean cellular = hasCellular(app);
-            TelephonyManager telephony = telephony(app);
-            Boolean voice = safeVoiceCapable(telephony);
-            Boolean ims = imsFeature(app);
-            Boolean capability = volteCapability(cellular, voice, ims, app, telephony);
-            Boolean hardwareOk = cellular && !Boolean.FALSE.equals(voice);
-            Boolean softwareOk = softwareCompatible(ims, capability);
-            Boolean settingsOk = phoneSettingsSupport(app, telephony, ims, capability);
-            Boolean simNetworkOk = simNetworkSupport(app);
-            Boolean deviceOk = deviceVolteSupported(cellular, voice, ims, capability, softwareOk);
-            return new CheckOutcomes(deviceOk, simNetworkOk, settingsOk, hardwareOk, softwareOk);
-        } catch (Exception exception) {
-            return new CheckOutcomes(null, null, null, null, null);
-        }
-    }
-
-    public static final class CheckOutcomes {
-        /** Step 1: cellular + voice + IMS/carrier capability ({@link #deviceVolteSupported}). */
-        public final Boolean deviceSupported;
-        /** Step 2: active SIM ready, on network, carrier/IMS VoLTE signals ({@link #simNetworkSupport}). */
-        public final Boolean simNetworkSupported;
-        /**
-         * Step 3 (UI: "Phone settings"): network registered + positive VoLTE/IMS/carrier signals —
-         * not the Enhanced 4G toggle in Settings ({@link #phoneSettingsSupport}).
-         */
-        public final Boolean phoneSettingsSupported;
-        public final Boolean hardwareOk;
-        public final Boolean softwareOk;
-
-        public CheckOutcomes(
-                Boolean deviceSupported,
-                Boolean simNetworkSupported,
-                Boolean phoneSettingsSupported,
-                Boolean hardwareOk,
-                Boolean softwareOk) {
-            this.deviceSupported = deviceSupported;
-            this.simNetworkSupported = simNetworkSupported;
-            this.phoneSettingsSupported = phoneSettingsSupported;
-            this.hardwareOk = hardwareOk;
-            this.softwareOk = softwareOk;
-        }
-    }
-
-    /** Step 3 signal: ready SIM, registered network, IMS/capability/carrier — see docs/VOLTE_LIVE_CHECK.md. */
-    private static Boolean phoneSettingsSupport(
-            Context context,
-            TelephonyManager telephony,
-            Boolean ims,
-            Boolean capability) {
-        if (airplaneModeOn(context)) {
-            return false;
-        }
-        if (!phoneGranted(context)) {
-            return null;
-        }
-        TelephonyManager active = activeSimTelephony(context);
-        if (active == null) {
-            return null;
-        }
-        if (safeSimState(telephony(context), pickActiveSlot(context)) != TelephonyManager.SIM_STATE_READY) {
-            return false;
-        }
-        ServiceState serviceState = serviceState(active);
-        if (radioBlockedForVolte(serviceState)) {
-            return false;
-        }
-        if (!networkRegisteredForVolte(serviceState, active)) {
-            return false;
-        }
-        if (Boolean.FALSE.equals(capability) && Boolean.FALSE.equals(ims)) {
-            return false;
-        }
-        if (Boolean.TRUE.equals(ims) || Boolean.TRUE.equals(capability)) {
-            return true;
-        }
-        Boolean carrier = carrierFlag(
-                context, active, CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL);
-        if (Boolean.TRUE.equals(carrier)) {
-            return true;
-        }
-        if (Boolean.FALSE.equals(carrier)) {
-            return false;
-        }
-        return null;
-    }
-
-    private static int pickActiveSlot(Context context) {
+    public static int pickActiveSlot(Context context) {
         TelephonyManager base = telephony(context);
         if (base == null) {
             return 0;
@@ -232,41 +128,7 @@ public final class LiveReadings {
         return pickDisplaySimSlot(modemCount(context), subscriptionsBySlot(context), base);
     }
 
-    /** Step 1: phone has cellular, voice, and VoLTE-capable software/carrier/IMS signals. */
-    private static Boolean deviceVolteSupported(
-            boolean cellular,
-            Boolean voice,
-            Boolean ims,
-            Boolean capability,
-            Boolean softwareOk) {
-        if (!cellular) {
-            return false;
-        }
-        if (Boolean.FALSE.equals(voice)) {
-            return false;
-        }
-        if (Boolean.FALSE.equals(softwareOk)) {
-            return false;
-        }
-        if (Boolean.FALSE.equals(capability) && Boolean.FALSE.equals(ims)) {
-            return false;
-        }
-        if (Boolean.TRUE.equals(capability)) {
-            return true;
-        }
-        if (Boolean.TRUE.equals(ims)) {
-            return true;
-        }
-        if (Boolean.FALSE.equals(capability)) {
-            return false;
-        }
-        if (Boolean.FALSE.equals(ims)) {
-            return false;
-        }
-        return null;
-    }
-
-    private static TelephonyManager activeSimTelephony(Context context) {
+    public static TelephonyManager activeSimTelephony(Context context) {
         TelephonyManager base = telephony(context);
         if (base == null) {
             return null;
@@ -281,95 +143,14 @@ public final class LiveReadings {
         return sim != null ? sim : base;
     }
 
-    /** Step 2 gate: permission, no airplane mode, then {@link #simNetworkVolteReady}. */
-    private static Boolean simNetworkSupport(Context context) {
-        if (!phoneGranted(context)) {
-            return null;
-        }
-        if (airplaneModeOn(context)) {
-            return false;
-        }
-        return simNetworkVolteReady(context);
-    }
-
-    /**
-     * True only when the active SIM is on a live mobile network and carrier VoLTE signals look OK.
-     * A ready SIM alone (or cached operator name in airplane mode) is not enough.
-     */
-    private static Boolean simNetworkVolteReady(Context context) {
-        try {
-            if (!hasCellular(context)) {
-                return false;
-            }
-            TelephonyManager base = telephony(context);
-            if (base == null) {
-                return null;
-            }
-            int modems = modemCount(context);
-            Map<Integer, SubscriptionInfo> bySlot = subscriptionsBySlot(context);
-            int slot = pickDisplaySimSlot(modems, bySlot, base);
-            int simState = safeSimState(base, slot);
-            if (simState != TelephonyManager.SIM_STATE_READY) {
-                return false;
-            }
-            SubscriptionInfo info = bySlot.get(slot);
-            TelephonyManager simTelephony = info == null
-                    ? (slot == 0 ? base : null)
-                    : forSubscription(base, info.getSubscriptionId());
-            if (simTelephony == null) {
-                simTelephony = base;
-            }
-            ServiceState serviceState = serviceState(simTelephony);
-            if (radioBlockedForVolte(serviceState)) {
-                return false;
-            }
-            if (!networkRegisteredForVolte(serviceState, simTelephony)) {
-                return false;
-            }
-
-            Boolean ims = imsFeature(context);
-            Boolean voice = safeVoiceCapable(base);
-            Boolean capability = volteCapability(true, voice, ims, context, simTelephony);
-            Boolean carrierAvailable = carrierFlag(
-                    context, simTelephony, CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL);
-            if (Boolean.FALSE.equals(carrierAvailable) && !Boolean.TRUE.equals(ims)) {
-                return false;
-            }
-            if (Boolean.TRUE.equals(carrierAvailable)
-                    || Boolean.TRUE.equals(ims)
-                    || Boolean.TRUE.equals(capability)) {
-                return true;
-            }
-
-            Verdict volte = volteAvailability(context, simTelephony, simState, serviceState);
-            if (volte.badge == StatusBadge.AVAILABLE) {
-                return true;
-            }
-            if ("Not supported by carrier".equals(volte.value)) {
-                return false;
-            }
-            if ("Radio off".equals(volte.value) || "Emergency calls only".equals(volte.value)) {
-                return false;
-            }
-            // "Not provisioned" is unreliable on many phones — use live network + device signals instead.
-            if (isLteOrBetterNetwork(networkType(simTelephony))
-                    && (Boolean.TRUE.equals(capability) || Boolean.TRUE.equals(ims))) {
-                return true;
-            }
-            return null;
-        } catch (RuntimeException exception) {
-            return null;
-        }
-    }
-
-    private static boolean radioBlockedForVolte(ServiceState serviceState) {
+    public static boolean radioBlockedForVolte(ServiceState serviceState) {
         Integer code = serviceCode(serviceState);
         return code != null
                 && (code == ServiceState.STATE_POWER_OFF
                 || code == ServiceState.STATE_EMERGENCY_ONLY);
     }
 
-    private static boolean networkRegisteredForVolte(ServiceState serviceState, TelephonyManager telephony) {
+    public static boolean networkRegisteredForVolte(ServiceState serviceState, TelephonyManager telephony) {
         if (radioBlockedForVolte(serviceState)) {
             return false;
         }
@@ -390,7 +171,7 @@ public final class LiveReadings {
         return text(operatorName(telephony)) != null && networkType(telephony) != null;
     }
 
-    private static boolean isLteOrBetterNetwork(String type) {
+    public static boolean isLteOrBetterNetwork(String type) {
         if (type == null) {
             return false;
         }
@@ -401,7 +182,7 @@ public final class LiveReadings {
                 || normalized.contains("IWLAN");
     }
 
-    private static boolean airplaneModeOn(Context context) {
+    public static boolean airplaneModeOn(Context context) {
         try {
             return Settings.Global.getInt(
                     context.getContentResolver(),
@@ -413,117 +194,8 @@ public final class LiveReadings {
     }
 
     @SuppressWarnings("deprecation")
-    private static List<DetailSection> buildFullVolteReport(Context context) {
-        List<DetailSection> sections = new ArrayList<>();
-        boolean cellular = hasCellular(context);
-        TelephonyManager telephony = telephony(context);
-        Boolean voice = safeVoiceCapable(telephony);
-        Boolean ims = imsFeature(context);
-        Boolean capability = volteCapability(cellular, voice, ims, context, telephony);
-        Boolean settingsOk = phoneSettingsSupport(context, telephony, ims, capability);
-
-        sections.add(DetailSection.titled(
-                context.getString(R.string.check_device_title),
-                status(context, R.string.label_mobile_volte_support, yesNoUnknown(capability), supportBadge(capability)),
-                row(context, R.string.label_manufacturer_model, manufacturerModel()),
-                row(context, R.string.label_android_build, androidBuild()),
-                row(context, R.string.label_cellular_hardware, cellular ? "Present" : "Not present"),
-                yesNo(context, R.string.label_voice_capable, voice),
-                yesNoFeature(context, ims),
-                status(context, R.string.label_volte_capability, supportLabel(capability), supportBadge(capability))
-        ));
-
-        sections.add(DetailSection.titled(
-                context.getString(R.string.section_phone_settings),
-                status(context, R.string.label_volte_setting_signal, yesNoUnknown(settingsOk), supportBadge(settingsOk)),
-                yesNoFeature(context, ims),
-                status(context, R.string.label_carrier_volte,
-                        supportText(carrierFlag(context, telephony, CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL),
-                                "Supported by carrier", "Not supported by carrier"),
-                        supportBadge(carrierFlag(context, telephony, CarrierConfigManager.KEY_CARRIER_VOLTE_AVAILABLE_BOOL))),
-                status(context, R.string.label_volte_provisioning,
-                        supportText(carrierFlag(context, telephony, CarrierConfigManager.KEY_CARRIER_VOLTE_PROVISIONED_BOOL),
-                                "Provisioned", "Not provisioned"),
-                        supportBadge(carrierFlag(context, telephony, CarrierConfigManager.KEY_CARRIER_VOLTE_PROVISIONED_BOOL)))
-        ));
-
-        if (!phoneGranted(context)) {
-            sections.add(DetailSection.titled(
-                    context.getString(R.string.check_sim_network_title),
-                    status(context, R.string.label_sim_slot, null, StatusBadge.UNKNOWN),
-                    row(context, R.string.label_sim_operator, null),
-                    row(context, R.string.label_network_operator, null),
-                    row(context, R.string.label_network_type, null)
-            ));
-            return sections;
-        }
-
-        int modems = modemCount(context);
-        Map<Integer, SubscriptionInfo> bySlot = subscriptionsBySlot(context);
-        sections.add(DetailSection.of(row(
-                context,
-                R.string.label_dual_sim,
-                modems >= 2 ? "Available" : "Unavailable")));
-
-        TelephonyManager base = telephony;
-        for (int slot = 0; slot < modems; slot++) {
-            SubscriptionInfo info = bySlot.get(slot);
-            int simState = safeSimState(base, slot);
-            TelephonyManager simTelephony = info == null
-                    ? (slot == 0 ? base : null)
-                    : forSubscription(base, info.getSubscriptionId());
-            if (simTelephony == null && simState == TelephonyManager.SIM_STATE_ABSENT) {
-                sections.add(DetailSection.titled(
-                        context.getString(R.string.section_sim_n, slot + 1),
-                        row(context, R.string.label_sim_slot, "SIM " + (slot + 1)),
-                        row(context, R.string.label_sim_state, simStateLabel(simState)),
-                        row(context, R.string.label_sim_operator, null),
-                        row(context, R.string.label_network_operator, null),
-                        row(context, R.string.label_network_type, null)
-                ));
-                continue;
-            }
-            if (simTelephony == null) {
-                simTelephony = base;
-            }
-            ServiceState serviceState = serviceState(simTelephony);
-            Boolean roaming = roaming(simTelephony, serviceState);
-            sections.add(DetailSection.titled(
-                    context.getString(R.string.section_sim_n, slot + 1),
-                    row(context, R.string.label_sim_slot, "SIM " + (slot + 1)),
-                    row(context, R.string.label_sim_operator, simOperator(simTelephony, info)),
-                    row(context, R.string.label_network_operator, operatorName(simTelephony)),
-                    row(context, R.string.label_network_type, networkType(simTelephony)),
-                    row(context, R.string.label_sim_state, simStateLabel(simState)),
-                    row(context, R.string.label_sim_country, simCountry(simTelephony, info)),
-                    row(context, R.string.label_sim_ready, readyLabel(simState)),
-                    status(context, R.string.label_network_connection, connectionLabel(serviceState), connectionBadge(serviceState)),
-                    status(context, R.string.label_data_connection, dataLabel(simTelephony), dataBadge(simTelephony)),
-                    status(context, R.string.label_roaming, roamingLabel(roaming), roamingBadge(roaming)),
-                    row(context, R.string.label_network_country, networkCountry(simTelephony)),
-                    status(context, R.string.label_volte_capability, supportLabel(capability), supportBadge(capability)),
-                    status(context, R.string.label_volte_availability,
-                            volteAvailability(context, simTelephony, simState, serviceState).value,
-                            volteAvailability(context, simTelephony, simState, serviceState).badge)
-            ));
-        }
-        return sections;
-    }
-
     public static List<DetailSection> networkFallback(Context context) {
         return Arrays.asList(unknownNetwork(context));
-    }
-
-    /**
-     * Device-only VoLTE support answers. No phone permission is required.
-     * focus: support | capability | compatibility
-     */
-    public static List<DetailSection> deviceVolteSupport(Context context, String focus) {
-        try {
-            return buildDeviceVolteSupport(context.getApplicationContext(), focus);
-        } catch (Exception exception) {
-            return deviceVolteSupportFallback(context, focus);
-        }
     }
 
     public static VolteSupportSummary deviceVolteSupportSummary(Context context, String focus) {
@@ -636,81 +308,8 @@ public final class LiveReadings {
         return value;
     }
 
-    public static List<DetailSection> deviceVolteSupportFallback(Context context, String focus) {
-        String selected = focus == null ? "support" : focus;
-        if ("capability".equals(selected)) {
-            return Arrays.asList(DetailSection.titled(
-                    context.getString(R.string.section_volte_capability),
-                    status(context, R.string.label_device_volte_capability, null, StatusBadge.UNKNOWN)
-            ));
-        }
-        if ("compatibility".equals(selected)) {
-            return Arrays.asList(DetailSection.titled(
-                    context.getString(R.string.section_hw_sw_compatibility),
-                    status(context, R.string.label_overall_compatibility, null, StatusBadge.UNKNOWN)
-            ));
-        }
-        return Arrays.asList(DetailSection.titled(
-                context.getString(R.string.section_mobile_volte_support),
-                status(context, R.string.label_mobile_volte_support, null, StatusBadge.UNKNOWN)
-        ));
-    }
-
-    private static List<DetailSection> buildDeviceVolteSupport(Context context, String focus) {
-        boolean cellular = hasCellular(context);
-        TelephonyManager telephony = telephony(context);
-        Boolean voice = safeVoiceCapable(telephony);
-        Boolean ims = imsFeature(context);
-        Boolean capability = volteCapability(cellular, voice, ims, context, telephony);
-        Boolean hardwareOk = cellular && !Boolean.FALSE.equals(voice);
-        Boolean softwareOk = softwareCompatible(ims, capability);
-        Boolean overall = overallCompatible(hardwareOk, softwareOk, capability);
-
-        String selected = focus == null ? "support" : focus;
-        if ("capability".equals(selected)) {
-            return Arrays.asList(DetailSection.titled(
-                    context.getString(R.string.section_volte_capability),
-                    status(context, R.string.label_device_volte_capability,
-                            yesNoUnknown(capability), supportBadge(capability)),
-                    row(context, R.string.label_cellular_hardware, cellular ? "Present" : "Not present"),
-                    yesNo(context, R.string.label_voice_capable, voice),
-                    yesNoFeature(context, ims),
-                    status(context, R.string.label_volte_capability, supportLabel(capability), supportBadge(capability))
-            ));
-        }
-        if ("compatibility".equals(selected)) {
-            return Arrays.asList(DetailSection.titled(
-                    context.getString(R.string.section_hw_sw_compatibility),
-                    status(context, R.string.label_overall_compatibility,
-                            compatibilityLabel(overall), compatibilityBadge(overall)),
-                    status(context, R.string.label_hw_compatibility,
-                            hardwareLabel(hardwareOk), supportBadge(hardwareOk)),
-                    status(context, R.string.label_sw_compatibility,
-                            softwareLabel(softwareOk), supportBadge(softwareOk)),
-                    row(context, R.string.label_manufacturer_model, manufacturerModel()),
-                    row(context, R.string.label_android_build, androidBuild()),
-                    row(context, R.string.label_cellular_hardware, cellular ? "Present" : "Not present"),
-                    yesNoFeature(context, ims)
-            ));
-        }
-        return Arrays.asList(DetailSection.titled(
-                context.getString(R.string.section_mobile_volte_support),
-                status(context, R.string.label_mobile_volte_support,
-                        yesNoUnknown(capability), supportBadge(capability)),
-                status(context, R.string.label_device_volte_capability,
-                        yesNoUnknown(capability), supportBadge(capability)),
-                status(context, R.string.label_overall_compatibility,
-                        compatibilityLabel(overall), compatibilityBadge(overall)),
-                row(context, R.string.label_manufacturer_model, manufacturerModel()),
-                row(context, R.string.label_android_build, androidBuild()),
-                row(context, R.string.label_cellular_hardware, cellular ? "Present" : "Not present"),
-                yesNo(context, R.string.label_voice_capable, voice),
-                yesNoFeature(context, ims)
-        ));
-    }
-
     /** Device software stack: IMS and/or carrier VoLTE capability flags agree. */
-    private static Boolean softwareCompatible(Boolean ims, Boolean capability) {
+    public static Boolean softwareCompatible(Boolean ims, Boolean capability) {
         if (Boolean.TRUE.equals(ims) || Boolean.TRUE.equals(capability)) {
             return true;
         }
@@ -779,29 +378,11 @@ public final class LiveReadings {
         return value ? "Yes" : "No";
     }
 
-    private static String hardwareLabel(Boolean value) {
-        if (value == null) {
-            return null;
-        }
-        return value ? "Compatible" : "Not compatible";
-    }
-
-    private static String softwareLabel(Boolean value) {
-        if (value == null) {
-            return null;
-        }
-        return value ? "Compatible" : "Not compatible";
-    }
-
     private static String compatibilityLabel(Boolean value) {
         if (value == null) {
             return null;
         }
         return value ? "Compatible" : "Not compatible";
-    }
-
-    private static StatusBadge compatibilityBadge(Boolean value) {
-        return supportBadge(value);
     }
 
     private static SimOperatorInfo readSimOperatorInfo(Context context) {
@@ -819,7 +400,7 @@ public final class LiveReadings {
         return new SimOperatorInfo("SIM " + (slot + 1), simOperator(simTelephony, info));
     }
 
-    private static int pickDisplaySimSlot(
+    public static int pickDisplaySimSlot(
             int modems,
             Map<Integer, SubscriptionInfo> bySlot,
             TelephonyManager base) {
@@ -1018,7 +599,7 @@ public final class LiveReadings {
         );
     }
 
-    private static TelephonyManager telephony(Context context) {
+    public static TelephonyManager telephony(Context context) {
         try {
             return (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
         } catch (RuntimeException exception) {
@@ -1026,7 +607,7 @@ public final class LiveReadings {
         }
     }
 
-    private static boolean hasCellular(Context context) {
+    public static boolean hasCellular(Context context) {
         try {
             return context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_TELEPHONY);
         } catch (RuntimeException exception) {
@@ -1035,7 +616,7 @@ public final class LiveReadings {
     }
 
     /** Android 11+ system feature {@link PackageManager#FEATURE_TELEPHONY_IMS}; else null. */
-    private static Boolean imsFeature(Context context) {
+    public static Boolean imsFeature(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return null;
         }
@@ -1047,7 +628,7 @@ public final class LiveReadings {
     }
 
     @SuppressWarnings("deprecation")
-    private static Boolean safeVoiceCapable(TelephonyManager telephony) {
+    public static Boolean safeVoiceCapable(TelephonyManager telephony) {
         if (telephony == null) {
             return null;
         }
@@ -1058,7 +639,7 @@ public final class LiveReadings {
         }
     }
 
-    private static TelephonyManager forSubscription(TelephonyManager base, int subId) {
+    public static TelephonyManager forSubscription(TelephonyManager base, int subId) {
         if (base == null
                 || subId == SubscriptionManager.INVALID_SUBSCRIPTION_ID
                 || subId == SubscriptionManager.DEFAULT_SUBSCRIPTION_ID) {
@@ -1071,7 +652,7 @@ public final class LiveReadings {
         }
     }
 
-    private static int safeSimState(TelephonyManager telephony, int slot) {
+    public static int safeSimState(TelephonyManager telephony, int slot) {
         if (telephony == null) {
             return TelephonyManager.SIM_STATE_UNKNOWN;
         }
@@ -1097,7 +678,7 @@ public final class LiveReadings {
     }
 
     @SuppressWarnings("deprecation")
-    private static int modemCount(Context context) {
+    public static int modemCount(Context context) {
         try {
             TelephonyManager telephony = telephony(context);
             if (telephony == null) {
@@ -1115,7 +696,7 @@ public final class LiveReadings {
         }
     }
 
-    private static Map<Integer, SubscriptionInfo> subscriptionsBySlot(Context context) {
+    public static Map<Integer, SubscriptionInfo> subscriptionsBySlot(Context context) {
         Map<Integer, SubscriptionInfo> bySlot = new HashMap<>();
         SubscriptionManager manager = context.getSystemService(SubscriptionManager.class);
         if (manager == null) {
@@ -1208,7 +789,7 @@ public final class LiveReadings {
         }
     }
 
-    private static String networkType(TelephonyManager telephony) {
+    public static String networkType(TelephonyManager telephony) {
         if (telephony == null) {
             return null;
         }
@@ -1260,7 +841,7 @@ public final class LiveReadings {
         }
     }
 
-    private static ServiceState serviceState(TelephonyManager telephony) {
+    public static ServiceState serviceState(TelephonyManager telephony) {
         if (telephony == null) {
             return null;
         }
@@ -1393,7 +974,7 @@ public final class LiveReadings {
     }
 
     /** Combines cellular, voice, IMS feature, and carrier {@code CARRIER_VOLTE_AVAILABLE_BOOL}. */
-    private static Boolean volteCapability(
+    public static Boolean volteCapability(
             boolean cellular,
             Boolean voice,
             Boolean ims,
@@ -1416,7 +997,7 @@ public final class LiveReadings {
     }
 
     @SuppressWarnings("deprecation")
-    private static Verdict volteAvailability(
+    public static Verdict volteAvailability(
             Context context,
             TelephonyManager telephony,
             int simState,
@@ -1476,7 +1057,7 @@ public final class LiveReadings {
     }
 
     @SuppressWarnings("deprecation")
-    private static Boolean carrierFlag(Context context, TelephonyManager telephony, String key) {
+    public static Boolean carrierFlag(Context context, TelephonyManager telephony, String key) {
         CarrierConfigManager manager = (CarrierConfigManager) context.getSystemService(Context.CARRIER_CONFIG_SERVICE);
         if (manager == null) {
             return null;
@@ -1501,9 +1082,9 @@ public final class LiveReadings {
         }
     }
 
-    private static final class Verdict {
-        final String value;
-        final StatusBadge badge;
+    public static final class Verdict {
+        public final String value;
+        public final StatusBadge badge;
 
         private Verdict(String value, StatusBadge badge) {
             this.value = value;
@@ -1520,13 +1101,6 @@ public final class LiveReadings {
             return null;
         }
         return supported ? "Supported" : "Not supported";
-    }
-
-    private static String provisionLabel(Boolean provisioned) {
-        if (provisioned == null) {
-            return null;
-        }
-        return provisioned ? "Provisioned" : "Not provisioned";
     }
 
     private static StatusBadge supportBadge(Boolean supported) {

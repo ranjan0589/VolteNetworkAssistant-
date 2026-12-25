@@ -1,10 +1,18 @@
 package com.voltenetworkassistant;
 
+import com.voltenetworkassistant.fivegcheck.FiveGCheckActivity;
+
+import com.voltenetworkassistant.voltecheck.VolteCheckActivity;
+
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.provider.Settings;
 
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.GravityCompat;
@@ -27,12 +35,27 @@ public class MainActivity extends AppCompatActivity {
 
     private DrawerLayout drawerLayout;
 
+    // READ_PHONE_STATE is the runtime permission used by SIM and carrier checks.
+    private final ActivityResultLauncher<String> phonePermission = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                // The check screens handle denied permission as unavailable data.
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         applyLightSystemBars();
         setContentView(R.layout.activity_main);
         ResponsiveUi.bind(this);
+
+        // Ask once at launch. Users can still retry from the checker if access was denied.
+        android.content.SharedPreferences permissions = getSharedPreferences("permission_requests", MODE_PRIVATE);
+        if (savedInstanceState == null
+                && checkSelfPermission(Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED
+                && !permissions.getBoolean("phone_requested", false)) {
+            permissions.edit().putBoolean("phone_requested", true).apply();
+            phonePermission.launch(Manifest.permission.READ_PHONE_STATE);
+        }
 
         setupDrawer();
 

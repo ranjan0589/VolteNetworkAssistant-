@@ -47,7 +47,4 @@ public final class ResponsiveUi {
         ViewCompat.requestApplyInsets(scrollView);
     }
 
-    public static void bindId(Activity activity, @IdRes int scrollId) {
-        applyScroll(activity.findViewById(scrollId));
-    }
 }

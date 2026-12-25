@@ -1,6 +1,6 @@
 package com.voltenetworkassistant;
 
-import com.voltenetworkassistant.capability.HardwareCapabilityDetector;
+import com.voltenetworkassistant.fivegcheck.capability.HardwareCapabilityDetector;
 import com.voltenetworkassistant.data.DetailSection;
 import com.voltenetworkassistant.hardware.DeviceHardwareScanner;
 
