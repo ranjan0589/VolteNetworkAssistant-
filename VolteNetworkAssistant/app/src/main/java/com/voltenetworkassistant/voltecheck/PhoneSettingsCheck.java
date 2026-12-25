@@ -15,7 +15,7 @@ import androidx.annotation.RequiresPermission;
 
 import com.voltenetworkassistant.R;
 
-/** Collects independent phone-setting evidence. Carrier and model support cannot prove a toggle is on. */
+/** Collects independent phone-setting evidence. Carrier support cannot prove a toggle is on. */
 public final class PhoneSettingsCheck {
     private PhoneSettingsCheck() {}
 
@@ -24,7 +24,6 @@ public final class PhoneSettingsCheck {
         public Boolean advancedCalling;
         public Boolean carrierAvailable;
         public Boolean toggleHidden;
-        public Boolean modelSupported;
         public Boolean imsRegistered;
         public Boolean voiceCapable;
 
@@ -72,8 +71,6 @@ public final class PhoneSettingsCheck {
                 // Privileges and IMS availability can change while the app is running.
             }
         }
-        // Check the model catalog only when earlier sources did not confirm support.
-        result.modelSupported = OemVolteDatabase.supportsVolte(context);
         return result;
     }
 
@@ -108,21 +105,19 @@ public final class PhoneSettingsCheck {
 
     /**
      * Reports support when any positive support signal is present.
-     * Carrier and OEM support do not confirm the user's toggle is enabled.
+     * Carrier support does not confirm the user's toggle is enabled.
      * Toggle visibility alone cannot establish support.
      */
     public static Boolean evaluate(Snapshot snapshot) {
         if (snapshot == null) return null;
         if (Boolean.TRUE.equals(snapshot.advancedCalling)
                 || Boolean.TRUE.equals(snapshot.carrierAvailable)
-                || Boolean.TRUE.equals(snapshot.modelSupported)
                 || (Boolean.TRUE.equals(snapshot.imsRegistered)
                     && Boolean.TRUE.equals(snapshot.voiceCapable))) {
             return true;
         }
         if (Boolean.FALSE.equals(snapshot.advancedCalling)
-                || Boolean.FALSE.equals(snapshot.carrierAvailable)
-                || Boolean.FALSE.equals(snapshot.modelSupported)) {
+                || Boolean.FALSE.equals(snapshot.carrierAvailable)) {
             return false;
         }
         return null;
