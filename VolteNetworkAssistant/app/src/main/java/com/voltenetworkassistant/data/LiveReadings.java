@@ -627,16 +627,23 @@ public final class LiveReadings {
         }
     }
 
-    @SuppressWarnings("deprecation")
     public static Boolean safeVoiceCapable(TelephonyManager telephony) {
         if (telephony == null) {
             return null;
         }
         try {
-            return telephony.isVoiceCapable();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+                return telephony.isDeviceVoiceCapable();
+            }
+            return legacyVoiceCapable(telephony);
         } catch (RuntimeException exception) {
             return null;
         }
+    }
+
+    @SuppressWarnings("deprecation")
+    private static boolean legacyVoiceCapable(TelephonyManager telephony) {
+        return telephony.isVoiceCapable();
     }
 
     public static TelephonyManager forSubscription(TelephonyManager base, int subId) {

@@ -60,17 +60,17 @@
     <string name="check_device_title">Device hardware</string>
     <string name="check_sim_network_title">SIM &amp; network</string>
     <string name="check_settings_title">Phone settings</string>
-    <string name="check_device_ok">Cellular hardware is present</string>
-    <string name="check_device_no">No cellular hardware declared</string>
-    <string name="check_device_unknown">Couldn\'t confirm cellular hardware</string>
+    <string name="check_device_ok">Cellular, IMS and voice capability indicated; LTE may be unverified</string>
+    <string name="check_device_no">Cellular hardware not declared</string>
+    <string name="check_device_unknown">Device IMS capability unconfirmed</string>
     <string name="check_sim_ok_named">%1$s supports VoLTE on this SIM</string>
-    <string name="check_sim_ok">Your SIM and network support VoLTE</string>
+    <string name="check_sim_ok">Carrier allows VoLTE for this SIM</string>
     <string name="check_sim_no_named">%1$s isn\'t ready for VoLTE on this SIM</string>
-    <string name="check_sim_no">Your SIM or network isn\'t ready for VoLTE</string>
-    <string name="check_sim_unknown">Couldn\'t confirm SIM and network support</string>
-    <string name="check_settings_ok">VoLTE support indicated</string>
-    <string name="check_settings_no">VoLTE support unavailable</string>
-    <string name="check_settings_unknown">VoLTE support could not be confirmed</string>
+    <string name="check_sim_no">Carrier config disables VoLTE</string>
+    <string name="check_sim_unknown">SIM carrier support unconfirmed</string>
+    <string name="check_settings_ok">Advanced Calling is on</string>
+    <string name="check_settings_no">Advanced Calling is off</string>
+    <string name="check_settings_unknown">Setting unavailable. Open settings to confirm.</string>
 
     <string name="identity_title">Identity</string>
     <string name="identity_label_device_name">Device name</string>

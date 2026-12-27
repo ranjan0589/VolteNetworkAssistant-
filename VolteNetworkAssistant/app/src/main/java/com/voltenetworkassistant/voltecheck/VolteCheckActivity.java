@@ -45,7 +45,7 @@ public class VolteCheckActivity extends AppCompatActivity {
     private static final long REVEAL_DURATION_MS = 320L;
     private static final int CHECK_COUNT = 3;
 
-    private enum HeroState { CHECKING, PASS, FAIL }
+    private enum HeroState { CHECKING, PASS, FAIL, UNKNOWN }
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ActivityResultLauncher<String> permissionLauncher =
@@ -67,8 +67,6 @@ public class VolteCheckActivity extends AppCompatActivity {
     private TextView checkingSubtitle;
     private TextView checkCount;
     private View identityCard;
-    private PhoneSettingsCheck.Snapshot settingsSnapshot;
-    private final ImsSettingsMonitor imsMonitor = new ImsSettingsMonitor();
     private NestedScrollView contentScroll;
     // Store each step's result so the final screen uses exactly what was displayed.
     private Boolean deviceOutcome;
@@ -121,15 +119,12 @@ public class VolteCheckActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        imsMonitor.stop();
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
 
     /** Resets UI, asks for {@link android.Manifest.permission#READ_PHONE_STATE} if needed, then starts {@link #runCheckSequence()}. */
     private void startFreshCheck() {
-        imsMonitor.stop();
-        settingsSnapshot = null;
         handler.removeCallbacksAndMessages(null);
         sequenceRunning = false;
         deviceOutcome = null;
@@ -197,23 +192,11 @@ public class VolteCheckActivity extends AppCompatActivity {
                         return;
                     }
                     // Step 3 reads only the available phone settings.
-                    settingsSnapshot = PhoneSettingsCheck.inspect(this);
-                    Runnable finishSettings = () -> {
-                        if (isDestroyed()) return;
-                        settingsOutcome = manualAnswerProvided
-                                ? manualSettingsOutcome : PhoneSettingsCheck.evaluate(settingsSnapshot);
-                        imsMonitor.stop();
-                        finishStep(stepPhoneSettings, settingsOutcome,
-                                PhoneSettingsCheck.subtitle(this, settingsOutcome));
-                        showFinalAndResults();
-                    };
-                    if (manualAnswerProvided || Boolean.TRUE.equals(PhoneSettingsCheck.evaluate(settingsSnapshot))) {
-                        finishSettings.run();
-                    } else {
-                        // IMS callbacks may provide additional evidence.
-                        imsMonitor.start(this, settingsSnapshot, () -> {});
-                        handler.postDelayed(finishSettings, 1000L);
-                    }
+                    settingsOutcome = PhoneSettingsCheck.evaluate(
+                            this, manualAnswerProvided, manualSettingsOutcome);
+                    finishStep(stepPhoneSettings, settingsOutcome,
+                            PhoneSettingsCheck.subtitle(this, settingsOutcome));
+                    showFinalAndResults();
                 }, 1100L);
             }, 1100L);
         }, 1100L);
@@ -223,10 +206,11 @@ public class VolteCheckActivity extends AppCompatActivity {
     private void showFinalAndResults() {
         VolteCheckReadings.CheckOutcomes outcomes = new VolteCheckReadings.CheckOutcomes(
                 deviceOutcome, simOutcome, settingsOutcome);
-        boolean allPass = VolteResult.fullySupported(outcomes);
-
-        applyHero(allPass ? HeroState.PASS : HeroState.FAIL);
-        checkingTitle.setText(allPass ? R.string.volte_status_working : R.string.volte_status_failed);
+        Boolean result = VolteResult.evaluate(outcomes);
+        boolean allPass = Boolean.TRUE.equals(result);
+        applyHero(result == null ? HeroState.UNKNOWN : allPass ? HeroState.PASS : HeroState.FAIL);
+        checkingTitle.setText(result == null ? R.string.volte_status_failed
+                : allPass ? R.string.volte_status_working : R.string.volte_status_failed);
         checkingSubtitle.setText(allPass ? R.string.volte_status_working_body : R.string.volte_status_failed_body);
        // checkedMeta.setText(checkedMetaLine());
        // checkedMeta.setVisibility(View.VISIBLE);
@@ -262,6 +246,13 @@ public class VolteCheckActivity extends AppCompatActivity {
                 pillFg = R.color.badge_red;
                 pillText = R.string.pill_inactive;
                 break;
+            case UNKNOWN:
+                ring = R.color.volte_step_blue_bg;
+                circle = R.color.white;
+                pillBg = R.color.volte_step_blue_bg;
+                pillFg = R.color.volte_m3_primary;
+                pillText = R.string.pill_review;
+                break;
             default:
                 ring = R.color.volte_step_blue_bg;
                 circle = R.color.white;
@@ -283,7 +274,8 @@ public class VolteCheckActivity extends AppCompatActivity {
                 mainDoneIcon.setImageTintList(tint(R.color.white));
             } else {
                 mainDoneIcon.setBackground(null);
-                mainDoneIcon.setImageResource(R.drawable.ic_status_fail);
+                mainDoneIcon.setImageResource(state == HeroState.UNKNOWN
+                        ? R.drawable.ic_status_inconclusive : R.drawable.ic_status_fail);
                 mainDoneIcon.setImageTintList(null);
             }
         }
@@ -394,7 +386,8 @@ public class VolteCheckActivity extends AppCompatActivity {
         step.findViewById(R.id.stepSpinner).setVisibility(View.GONE);
         done.setVisibility(View.VISIBLE);
         boolean passed = Boolean.TRUE.equals(outcome);
-        done.setImageResource(passed ? R.drawable.ic_status_pass : R.drawable.ic_status_fail);
+        done.setImageResource(outcome == null ? R.drawable.ic_status_inconclusive
+                : passed ? R.drawable.ic_status_pass : R.drawable.ic_status_fail);
         ((TextView) step.findViewById(R.id.stepSubtitle)).setText(subtitle);
 
         finishedSteps++;
