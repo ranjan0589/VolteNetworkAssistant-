@@ -1,6 +1,7 @@
 package com.voltenetworkassistant;
 
 import com.voltenetworkassistant.fivegcheck.FiveGCheckActivity;
+import com.voltenetworkassistant.cellularspeed.CellularSpeedActivity;
 
 import com.voltenetworkassistant.voltecheck.VolteCheckActivity;
 
@@ -131,7 +132,13 @@ public class MainActivity extends AppCompatActivity {
                         R.string.feature_5g_subtitle,
                         R.drawable.ic_signal,
                         true,
-                        FiveGCheckActivity.class)
+                        FiveGCheckActivity.class),
+                new FeatureAdapter.Feature(
+                        R.string.cellular_speed_title,
+                        R.string.cellular_speed_subtitle,
+                        R.drawable.ic_speed,
+                        true,
+                        CellularSpeedActivity.class)
 //                new FeatureAdapter.Feature(
 //                        R.string.feature_sim_title,
 //                        R.string.feature_sim_subtitle,

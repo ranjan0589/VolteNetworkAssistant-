@@ -6,6 +6,9 @@
     <!-- IMS access on privileged installations. Ordinary apps cannot obtain this at runtime. -->
     <uses-permission android:name="android.permission.READ_PRECISE_PHONE_STATE" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
 
     <uses-feature android:name="android.hardware.telephony" android:required="false" />
 
@@ -45,6 +48,12 @@
             android:name=".fivegcheck.FiveGCheckActivity"
             android:exported="false"
             android:label="@string/title_5g_check"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".cellularspeed.CellularSpeedActivity"
+            android:exported="false"
+            android:label="@string/cellular_speed_title"
             android:parentActivityName=".MainActivity" />
 
         <activity

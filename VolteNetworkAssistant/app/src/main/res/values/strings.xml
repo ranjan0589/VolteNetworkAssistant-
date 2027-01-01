@@ -68,8 +68,8 @@
     <string name="check_sim_no_named">%1$s isn\'t ready for VoLTE on this SIM</string>
     <string name="check_sim_no">Carrier config disables VoLTE</string>
     <string name="check_sim_unknown">SIM carrier support unconfirmed</string>
-    <string name="check_settings_ok">Advanced Calling is on</string>
-    <string name="check_settings_no">Advanced Calling is off</string>
+    <string name="check_settings_ok">VoLTE support indication found; toggle unconfirmed</string>
+    <string name="check_settings_no">VoLTE indication not confirmed</string>
     <string name="check_settings_unknown">Setting unavailable. Open settings to confirm.</string>
 
     <string name="identity_title">Identity</string>
@@ -91,7 +91,7 @@
     <string name="check_done_partial">Checked</string>
     <string name="final_check_done">Final check complete</string>
     <string name="volte_status_working">VoLTE readiness checks passed</string>
-    <string name="volte_status_working_body">All three checks passed on this phone.</string>
+    <string name="volte_status_working_body">The checks found VoLTE indicators. Actual service may vary.</string>
     <string name="volte_status_failed">VoLTE readiness unconfirmed</string>
     <string name="volte_status_failed_body">One or more checks failed or could not be confirmed.</string>
     <string name="result_check_complete">VoLTE check complete</string>
